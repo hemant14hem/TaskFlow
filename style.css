@@ -1,0 +1,310 @@
+
+/* ===== General Layout ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 30px;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+h1 {
+    text-align: center;
+    color: #1d4ed8;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #1e293b;
+}
+
+/* ===== Input Fields ===== */
+
+input, select {
+    padding: 11px 12px;
+    margin: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    background-color: #ffffff;
+    color: #334155;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* ===== Buttons ===== */
+
+button {
+    padding: 10px 16px;
+    margin: 5px;
+    border: none;
+    border-radius: 7px;
+    background-color: #2563eb;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* ===== Dashboard ===== */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    background-color: #ffffff;
+    padding: 22px 15px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin-top: 0;
+}
+
+.stat-card p {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2563eb;
+    margin-bottom: 0;
+}
+
+/* ===== Task List ===== */
+
+#taskList {
+    margin-top: 25px;
+    padding: 0;
+}
+
+#taskList li {
+    background-color: #ffffff;
+    padding: 18px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    list-style: none;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#taskList li button:last-child {
+    background-color: #dc2626;
+}
+
+#taskList li button:last-child:hover {
+    background-color: #b91c1c;
+}
+
+/* ===== Priority Indicators ===== */
+
+.task-item.high {
+    border-left: 5px solid #dc2626;
+}
+
+.task-item.medium {
+    border-left: 5px solid #f59e0b;
+}
+
+.task-item.low {
+    border-left: 5px solid #16a34a;
+}
+
+/* ===== Due Date Indicators ===== */
+
+.overdue {
+    color: #dc2626;
+    background-color: #fee2e2;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.due-today {
+    color: #c2410c;
+    background-color: #ffedd5;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.upcoming {
+    color: #15803d;
+    background-color: #dcfce7;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* ===== Empty State Messages ===== */
+
+#taskList > p {
+    text-align: center;
+    color: #64748b;
+    background-color: #f8fafc;
+    padding: 22px;
+    border-radius: 9px;
+    border: 1px dashed #cbd5e1;
+}
+
+/* ===== Mobile Responsive Design ===== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    input, select {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    button {
+        margin: 5px 3px;
+    }
+
+    #taskList li {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #taskList li button,
+    #taskList li select {
+        width: 100%;
+        margin: 3px 0;
+    }
+
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px 8px;
+    }
+
+    .stat-card p {
+        font-size: 24px;
+    }
+}
+
+/* ===== Add Task Form ===== */
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 30px;
+}
+
+form br {
+    display: none;
+}
+
+form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+form input,
+form select {
+    margin: 0;
+}
+
+form button {
+    margin: 5px 5px 5px 0;
+}
+
+/* ===== Search and Filter Section ===== */
+
+#searchInput {
+    width: 220px;
+}
+
+#statusFilter,
+#priorityFilter,
+#sortFilter {
+    min-width: 145px;
+    cursor: pointer;
+}
+
+/* ===== Mobile Form Adjustments ===== */
+
+@media (max-width: 600px) {
+
+    form {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    form label {
+        margin-top: 5px;
+    }
+
+    form input,
+    form select {
+        width: 100%;
+    }
+
+    form button {
+        width: 100%;
+        margin: 4px 0;
+    }
+
+    #searchInput,
+    #statusFilter,
+    #priorityFilter,
+    #sortFilter {
+        width: 100%;
+        margin: 6px 0;
+    }
+}

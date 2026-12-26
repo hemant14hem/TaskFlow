@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+    <h1>Welcome to TaskFlow</h1>
+    <h2>Dashboard</h2>
+    <div class="dashboard">
+
+    <div class="stat-card">
+        <h3>Total Tasks</h3>
+        <p id="totalTasks">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Pending</h3>
+        <p id="pendingTasks">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>In Progress</h3>
+        <p id="progressTasks">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Completed</h3>
+        <p id="completedTasks">0</p>
+    </div>
+
+    <div class="stat-card">
+    <h3>Overdue</h3>
+    <p id="overdueTasks">0</p>
+    </div>
+
+</div>
+
+    <p>Manage your tasks efficiently!</p>
+
+
+    
+<h2>Add a New Task</h2>
+
+<form>
+
+    <label for="task">Task Name:</label>
+    <input type="text" id="task"
+       name="task" placeholder="Enter your task">
+
+    <br><br>
+
+    <label for="priority">Task Priority:</label>
+
+    <select id="priority" name="priority">
+        <option value="">Select Priority</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+    </select>
+
+
+    <label for="deadline">Task Deadline:</label>
+    <input type="date" id="deadline" name="deadline" required>
+
+
+    <br><br>
+    <button type="button" id="addTaskBtn">Add Task</button>
+    <button type="button" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
+
+</form>
+<h2>My Task List</h2>
+<input
+    type="text"
+    id="searchInput"
+    placeholder="Search tasks..."
+>
+<select id="statusFilter">
+    <option value="all">All Tasks</option>
+    <option value="pending">Pending</option>
+    <option value="in-progress">In Progress</option>
+    <option value="completed">Completed</option>
+    <option value="overdue">Overdue</option>
+</select>
+
+<select id="priorityFilter">
+    <option value="all">All Priorities</option>
+    <option value="high">High Priority</option>
+    <option value="medium">Medium Priority</option>
+    <option value="low">Low Priority</option>
+</select>
+
+<select id="sortFilter">
+    <option value="default">Default Order</option>
+    <option value="deadline-asc">Deadline: Earliest First</option>
+    <option value="deadline-desc">Deadline: Latest First</option>
+    <option value="priority-desc">Priority: High to Low</option>
+    <option value="priority-asc">Priority: Low to High</option>
+</select>
+
+<div id="taskList">
+    <p>No tasks added yet.</p>
+</div>
+
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
